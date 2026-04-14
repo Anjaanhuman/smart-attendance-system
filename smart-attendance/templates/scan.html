@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan QR</title>
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(120deg, #84fab0, #8fd3f4);
+            text-align: center;
+            padding-top: 40px;
+        }
+        #reader {
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📷 Scan QR</h2>
+
+<div id="reader" style="width:300px;"></div>
+
+<script>
+function onScanSuccess(decodedText) {
+
+    let course_id = decodedText.split("=")[1];
+    let student_id = "{{ student_id }}";
+
+    fetch("/mark", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: `student_id=${student_id}&course_id=${course_id}`
+    })
+    .then(res => res.text())
+    .then(data => {
+        alert(data);
+        location.reload();
+    });
+}
+
+new Html5QrcodeScanner("reader", {
+    fps: 10,
+    qrbox: 250
+}).render(onScanSuccess);
+</script>
+
+<br><br>
+<a href="/" class="btn btn-dark">Home</a>
+
+</body>
+</html>

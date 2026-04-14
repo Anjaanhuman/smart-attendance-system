@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Code</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .card {
+            padding: 30px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card shadow">
+    <h3>📷 Scan QR</h3>
+
+    <img src="{{ url_for('static', filename=qr) }}" width="220">
+
+    <br><br>
+    <a href="/" class="btn btn-secondary">Back</a>
+</div>
+
+</body>
+</html>
